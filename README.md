@@ -12,3 +12,18 @@ Plugins do Claude para lojistas do Mercado Livre que usam a GoBots.
 /plugin marketplace add gobots-ai/claude-merchant-plugins
 /plugin install gobots@gobots
 ```
+
+## Outros clientes
+
+O mesmo plugin (MCP GoBots + skills) também tem manifesto para outros clientes de agentes:
+
+| Cliente | Manifesto | Instalação local |
+|---|---|---|
+| OpenAI Codex / ChatGPT | `plugins/gobots/.codex-plugin/plugin.json` + `.mcp.json` | `codex plugin marketplace add gobots-ai/claude-merchant-plugins` e `codex plugin add gobots@gobots` |
+| Google Antigravity | `plugins/gobots/.antigravity-plugin/plugin.json` + `mcp_config.json` | `agy plugin install https://github.com/gobots-ai/claude-merchant-plugins` (pasta `plugins/gobots`) |
+| Gemini CLI | `gemini-extension.json` na raiz (skills por `skills/`) | `gemini extensions install https://github.com/gobots-ai/claude-merchant-plugins` |
+| Cursor | `.cursor-plugin/marketplace.json` + `plugins/gobots/.cursor-plugin/plugin.json` + `mcp.json` | Cursor > Marketplace > adicionar este repositório |
+
+Nenhuma dessas listagens foi publicada. O passo a passo de submissão de cada loja fica em `gobots-ai/open-api`, pasta `integrations/`.
+
+No Gemini CLI o login é pela chave de API (configuração `GOBOTS_API_KEY`), porque o Gemini CLI só faz OAuth com registro dinâmico de clientes, que o servidor da GoBots não oferece.

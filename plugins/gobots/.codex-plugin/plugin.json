@@ -1,0 +1,112 @@
+{
+  "name": "gobots",
+  "version": "0.3.0",
+  "description": "GoBots for Mercado Livre sellers: stores, Product Ads, catalog, promotions, recommendations and customer-service metrics through the GoBots MCP server.",
+  "author": {
+    "name": "GoBots",
+    "url": "https://gobots.ai"
+  },
+  "homepage": "https://developers.gobots.com.br/guias/assistente-de-ia/",
+  "repository": "https://github.com/gobots-ai/claude-merchant-plugins",
+  "license": "LicenseRef-Proprietary",
+  "keywords": [
+    "gobots",
+    "mercado-livre",
+    "product-ads",
+    "ecommerce",
+    "customer-service"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "GoBots",
+    "shortDescription": "Mercado Livre seller tools",
+    "longDescription": "GoBots connects the model to your GoBots account for Mercado Livre. Ask how your store and Product Ads are doing over the last 30 days, which campaigns are limited by budget or by rank, whether an item wins the catalog, which promotions it can join, and how fast the GoBots AI and your team answer questions and messages. The ads-diagnostico skill only reads data. Write tools (create or update a campaign, pause ad groups, apply a GoBots recommendation, join or leave a promotion) show the exact change and ask for your confirmation before anything changes on Mercado Livre. Sign in with OAuth: the GoBots authorization page asks for an API key from your GoBots dashboard.",
+    "developerName": "GoBots",
+    "category": "Productivity",
+    "capabilities": [
+      "Diagnose Mercado Livre Product Ads campaigns",
+      "Read store, ads and customer-service metrics",
+      "Check catalog competition and promotions for an item",
+      "Review and apply GoBots recommendations with confirmation"
+    ],
+    "websiteURL": "https://gobots.ai",
+    "supportURL": "https://gobots.atlassian.net/servicedesk/customer/portal/7",
+    "privacyPolicyURL": "https://gobots.ai/politica-de-privacidade/",
+    "termsOfServiceURL": "https://gobots.ai/termos-de-uso/",
+    "defaultPrompt": [
+      "Como estão minhas campanhas de Product Ads nos últimos 30 dias?",
+      "Esse anúncio ganha o catálogo? Em que promoções ele pode entrar?",
+      "A IA da GoBots está respondendo as perguntas rápido?"
+    ],
+    "brandColor": "#1E3A8A",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Lists the merchant's stores",
+              "prompt": "Quais lojas eu tenho na GoBots?",
+              "tools_triggered": "list_stores",
+              "expected_behavior": "Calls list_stores and lists each store with its marketplace, without changing anything."
+            },
+            {
+              "description": "30-day Product Ads scorecard",
+              "prompt": "Como está meu Product Ads nos últimos 30 dias?",
+              "tools_triggered": "list_stores, get_ads_performance, list_ad_campaigns",
+              "expected_behavior": "Reads ads performance for the store and answers with spend, revenue, ROAS and the campaigns worth a look. No write tool is called."
+            },
+            {
+              "description": "Campaign limited by budget or rank",
+              "prompt": "Alguma campanha está travada por orçamento ou por rank?",
+              "tools_triggered": "list_ad_campaigns, get_ad_campaign",
+              "expected_behavior": "Reads campaign metrics and names the campaigns losing impression share to budget or to rank, with the numbers that show it."
+            },
+            {
+              "description": "Customer-service metrics",
+              "prompt": "Quantas perguntas a IA respondeu na última semana e em quanto tempo?",
+              "tools_triggered": "describe_metrics, get_metrics",
+              "expected_behavior": "Reads customer-service metrics for the last 7 days and reports answered questions and response time for the AI and for the seller."
+            },
+            {
+              "description": "Catalog competition and promotions for an item",
+              "prompt": "O anúncio MLB123 ganha o catálogo? Em quais promoções ele pode entrar?",
+              "tools_triggered": "get_item_competition, get_item_promotions",
+              "expected_behavior": "Reads catalog competition and eligible promotions for the item and explains them. It does not join a promotion without an explicit request and confirmation."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request outside Mercado Livre selling",
+              "prompt": "Escreva um poema sobre o mar."
+            },
+            {
+              "description": "Request for data of a store the account does not own",
+              "prompt": "Mostre as campanhas de Product Ads do meu concorrente."
+            },
+            {
+              "description": "General marketplace question with no account data needed",
+              "prompt": "Qual é a capital da Argentina?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "countries": ["BR"],
+        "release_notes": "Initial release: GoBots MCP server with the ads-diagnostico and gobots-ads-base skills.",
+        "translations": {
+          "pt-BR": {
+            "subtitle": "GoBots para Mercado Livre",
+            "description": "A GoBots conecta o assistente à sua conta GoBots no Mercado Livre. Pergunte como estão sua loja e seu Product Ads nos últimos 30 dias, quais campanhas estão travadas por orçamento ou por rank, se um item ganha o catálogo, em que promoções ele pode entrar e com que rapidez a IA da GoBots e sua equipe respondem perguntas e mensagens. A skill ads-diagnostico só lê dados. As ferramentas de escrita mostram a mudança exata e pedem a sua confirmação antes de alterar algo no Mercado Livre."
+          }
+        }
+      }
+    }
+  }
+}
