@@ -1,0 +1,21 @@
+{
+  "name": "gobots",
+  "version": "0.3.0",
+  "description": "GoBots for Mercado Livre sellers: Product Ads, catalog, promotions and customer-service metrics through the GoBots MCP server.",
+  "mcpServers": {
+    "gobots": {
+      "httpUrl": "https://open-api.live.gobots.com.br/mcp",
+      "headers": {
+        "Authorization": "Bearer ${GOBOTS_API_KEY}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "GoBots API key",
+      "description": "API key from the GoBots dashboard (developers.gobots.com.br/guias/primeiros-passos).",
+      "envVar": "GOBOTS_API_KEY",
+      "sensitive": true
+    }
+  ]
+}

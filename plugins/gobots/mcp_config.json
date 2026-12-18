@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "gobots": {
+      "url": "https://open-api.live.gobots.com.br/mcp"
+    }
+  }
+}

@@ -2,7 +2,19 @@
   "mcpServers": {
     "gobots": {
       "type": "http",
-      "url": "https://open-api.live.gobots.com.br/mcp"
+      "url": "https://open-api.live.gobots.com.br/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://open-api.live.gobots.com.br/oauth/authorize",
+            "tokenUrl": "https://open-api.live.gobots.com.br/oauth/token",
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
     }
   }
 }

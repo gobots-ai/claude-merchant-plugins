@@ -1,0 +1,22 @@
+{
+  "name": "gobots",
+  "displayName": "GoBots",
+  "version": "0.3.0",
+  "description": "GoBots for Mercado Livre sellers: stores, Product Ads, catalog, promotions, recommendations and customer-service metrics through the GoBots MCP server.",
+  "author": {
+    "name": "GoBots",
+    "url": "https://gobots.ai"
+  },
+  "homepage": "https://developers.gobots.com.br/guias/assistente-de-ia/",
+  "repository": "https://github.com/gobots-ai/claude-merchant-plugins",
+  "license": "LicenseRef-Proprietary",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "gobots",
+    "mercado-livre",
+    "product-ads",
+    "ecommerce",
+    "mcp"
+  ],
+  "mcpServers": "./mcp.json"
+}

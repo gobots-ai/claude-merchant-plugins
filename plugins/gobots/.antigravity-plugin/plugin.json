@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "gobots",
+  "displayName": "GoBots",
+  "version": "0.3.0",
+  "description": "Diagnose Mercado Livre Product Ads, catalog, promotions and customer-service metrics of your GoBots account through the GoBots MCP server.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Como estão minhas campanhas de Product Ads nos últimos 30 dias?",
+    "Esse anúncio ganha o catálogo? Em que promoções ele pode entrar?",
+    "A IA da GoBots está respondendo as perguntas rápido?"
+  ],
+  "author": {
+    "name": "GoBots",
+    "url": "https://gobots.ai"
+  },
+  "homepage": "https://developers.gobots.com.br/guias/assistente-de-ia/",
+  "repository": "https://github.com/gobots-ai/claude-merchant-plugins",
+  "license": "LicenseRef-Proprietary",
+  "keywords": [
+    "gobots",
+    "mercado-livre",
+    "product-ads",
+    "ecommerce"
+  ]
+}

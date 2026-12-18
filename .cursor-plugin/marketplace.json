@@ -1,0 +1,17 @@
+{
+  "name": "gobots",
+  "owner": {
+    "name": "GoBots",
+    "url": "https://gobots.ai"
+  },
+  "metadata": {
+    "description": "GoBots plugins for Mercado Livre sellers."
+  },
+  "plugins": [
+    {
+      "name": "gobots",
+      "source": "plugins/gobots",
+      "description": "GoBots for Mercado Livre sellers: Product Ads, catalog, promotions and customer-service metrics through the GoBots MCP server."
+    }
+  ]
+}
