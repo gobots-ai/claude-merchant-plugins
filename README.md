@@ -29,6 +29,7 @@ Nenhuma dessas listagens foi publicada. O passo a passo de submissão de cada lo
 O diretório da Anthropic recusa campos de outros clientes no `plugins/gobots/.mcp.json`. Por isso o bloco `extensions.com.openai`, exigido só no envio público à OpenAI, fica em `openai/.mcp.json`, que entra no ZIP no lugar do `.mcp.json` do plugin:
 
 ```sh
+rm -f gobots-openai.zip
 (cd plugins/gobots && zip -r ../../gobots-openai.zip . -x '.claude-plugin/*' '.antigravity-plugin/*' '.cursor-plugin/*' '.mcp.json' 'mcp.json' 'mcp_config.json' '.DS_Store')
 (cd openai && zip ../gobots-openai.zip .mcp.json)
 ```
